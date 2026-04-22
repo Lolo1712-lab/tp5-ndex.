@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site accessible</title>
+
+  <style>
+    :root {
+      --font-scale: 1;
+      --toolbar-height: 0px;
+
+      --bg: #ffffff;
+      --text: #1f2937;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+
+      --heading: #1e3a8a;
+      --link: #1d4ed8;
+
+      --btn: #2563eb;
+      --btn-hover: #1d4ed8;
+      --btn-text: #ffffff;
+
+      --focus: #f59e0b;
+
+      --highlight-bg: #fef3c7;
+      --highlight-border: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(100% * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, Verdana, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: var(--toolbar-height);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      z-index: 11000;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      left: 10px;
+      top: 10px;
+    }
+
+    .skip-nav:focus {
+      top: 52px;
+    }
+
+    .a11y-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .range-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .range-wrap input[type="range"] {
+      width: 110px;
+    }
+
+    #contenu-principal {
+      scroll-margin-top: calc(var(--toolbar-height) + 12px);
+    }
+
+    header {
+      background: var(--heading);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    main {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 30px;
+    }
+
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--heading);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0;
+      margin: 14px 0 6px;
+      list-style: none;
+    }
+
+    img {
+      max-width: 50%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .shortcut-hint {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    button {
+      background: var(--btn);
+      color: var(--btn-text);
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn-stop {
+      background: #b91c1c;
+    }
+
+    .btn-stop:hover {
+      background: #991b1b;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    main:focus-visible,
+    section:focus-visible {
+      outline-style: dashed;
+    }
+
+    .highlight {
+      background: var(--highlight-bg);
+      padding: 10px;
+      border-left: 5px solid var(--highlight-border);
+      margin-top: 15px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    body.high-contrast {
+      --bg: #0b1220;
+      --text: #f8fafc;
+      --surface: #111827;
+      --border: #334155;
+
+      --heading: #c7d2fe;
+      --link: #93c5fd;
+
+      --btn: #1d4ed8;
+      --btn-hover: #1e40af;
+      --btn-text: #ffffff;
+
+      --focus: #facc15;
+
+      --highlight-bg: #1f2937;
+      --highlight-border: #facc15;
+    }
+
+    body.high-contrast header,
+    body.high-contrast footer {
+      background: #0f172a;
+      color: var(--text);
+    }
+
+    body.high-contrast .range-wrap {
+      background: #0f172a;
+      border-color: var(--border);
+    }
+
+    body.large-spacing p,
+    body.large-spacing li {
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      word-spacing: 0.08em;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: min(520px, calc(100vw - 24px));
+      padding: 16px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .help-list {
+      margin: 0 0 12px 18px;
+      padding: 0;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface);
+    }
+
+    @media (max-width: 760px) {
+      img {
+        max-width: 100%;
+      }
+
+      .range-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .range-wrap input[type="range"] {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+  <a class="skip-link skip-nav" href="#nav-principale">Aller à la navigation</a>
+
+  <div class="a11y-toolbar" role="toolbar" aria-label="Outils d’accessibilité">
+    <button id="btn-contrast" type="button" aria-pressed="false" onclick="toggleContrast()">Contraste</button>
+    <button type="button" onclick="changeFont(0.1)">A+</button>
+    <button type="button" onclick="changeFont(-0.1)">A-</button>
+    <button id="btn-spacing" type="button" aria-pressed="false" onclick="toggleSpacing()">Espacement</button>
+
+    <label class="range-wrap" for="speech-rate">
+      <span>Vitesse lecture</span>
+      <input id="speech-rate" type="range" min="0.7" max="1.3" step="0.1" value="1" />
+      <span id="speech-rate-value">1.0x</span>
+    </label>
+
+    <button type="button" onclick="pauseLecture()">Pause lecture</button>
+    <button type="button" onclick="reprendreLecture()">Reprendre lecture</button>
+    <button type="button" onclick="openHelp()">Aide clavier</button>
+    <button type="button" onclick="resetPreferences()">Réinitialiser</button>
+    <button id="btn-audit" type="button" hidden onclick="runA11yAudit()">Audit A11y (dev)</button>
+  </div>
+
+  <p id="a11y-status" class="sr-only" aria-live="polite"></p>
+
+  <header>
+    <h1>Un site accessible</h1>
+    <p>Qu’est-ce que l’accessibilité web ?</p>
+    <p class="shortcut-hint">Raccourcis: Alt+1/2/3, Alt+T, Entrée (pour lire), Alt+S (Stop), ?, Échap</p>
+
+    <nav id="nav-principale" aria-label="Navigation rapide">
+      <ul>
+        <li><a href="#texte1">Texte 1</a></li>
+        <li><a href="#texte2">Texte 2</a></li>
+        <li><a href="#texte3">Texte 3</a></li>
+        <li><a href="#interaction">Interaction</a></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button type="button" onclick="lireTexte('texte1')">Lire le texte 1</button>
+      <button type="button" onclick="lireTexte('texte2')">Lire le texte 2</button>
+      <button type="button" onclick="lireTexte('texte3')">Lire le texte 3</button>
+      <button type="button" class="btn-stop" onclick="arreterLecture()">Stopper la lecture</button>
+    </div>
+  </header>
+
+  <main id="contenu-principal" tabindex="-1">
+    <section id="texte1" tabindex="-1">
+      <h2>Introduction (Texte 1)</h2>
+      <p>
+        L’accessibilité web désigne l’ensemble des pratiques visant à rendre les sites internet consultables
+        et utilisables par tous, y compris les personnes en situation de handicap.
+      </p>
+    </section>
+
+    <section id="texte2" tabindex="-1">
+      <h2>Explication complète (Texte 2)</h2>
+      <p>
+        Cela inclut par exemple l’utilisation au clavier, les lecteurs d’écran et l’affichage de sous-titres
+        pour les vidéos.
+      </p>
+      <p>
+        L’accessibilité est essentielle pour garantir l’égalité d’accès à l’information et aux services en ligne.
+        Elle est encadrée par la loi dans de nombreux pays.
+      </p>
+      <p>
+        Un site accessible bénéficie à tous les utilisateurs en rendant la navigation plus simple et plus intuitive,
+        et peut aussi améliorer son référencement.
+      </p>
+      <p>
+        Il existe de nombreux outils pour tester et améliorer l’accessibilité, allant des lecteurs d’écran
+        aux extensions de navigateur qui analysent le code.
+      </p>
+    </section>
+
+    <section id="texte3" tabindex="-1">
+      <h2>Image accessible (Texte 3)</h2>
+      <img
+        class="photo"
+        src="IMG_6832.HEIC"
+        alt="Deux personnes à contre-jour discutant devant un coucher de soleil dans un champ"
+        title="Deux personnes à contre-jour discutant devant un coucher de soleil dans un champ"
+      />
+      <div class="highlight">
+        Cette image contient un texte alternatif pour les lecteurs d’écran. Permettant de l'afficher si l'image ne charge pas.
+        Et apparaît au survol pour tous les utilisateurs.
+      </div>
+    </section>
+
+  
+
+  <footer>
+    <p>© 2026 - Projet accessibilité</p>
+  </footer>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Aide clavier</h2>
+    <p>Raccourcis disponibles :</p>
+    <ul class="help-list">
+      <li><span class="kbd">Alt + T</span> Aller à la barre d'outils</li>
+      <li><span class="kbd">Flèches ← →</span> Naviguer dans la toolbar</li>
+      <li><span class="kbd">Flèches ↑ ↓</span> Modifier la vitesse de lecture (dans la toolbar)</li>
+      <li><span class="kbd">Alt + 1 à 4</span> Cibler la section 1, 2, 3 ou 4</li>
+      <li><span class="kbd">Entrée</span> ou <span class="kbd">Alt + L</span> Lire la section sélectionnée</li>
+      <li><span class="kbd">Alt + S</span> Stopper la lecture immédiatement</li>
+      <li><span class="kbd">?</span> Ouvrir / fermer cette aide</li>
+      <li><span class="kbd">Échap</span> Fermer la fenêtre d’aide ou stopper la lecture</li>
+    </ul>
+    <form method="dialog">
+      <button type="submit">Fermer</button>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "site_accessible_prefs_v3";
+    const DEFAULT_PREFS = Object.freeze({
+      fontScale: 1,
+      highContrast: false,
+      largeSpacing: false,
+      speechRate: 1
+    });
+
+    const statusEl = document.getElementById("a11y-status");
+    const helpDialog = document.getElementById("help-dialog");
+    const contrastBtn = document.getElementById("btn-contrast");
+    const spacingBtn = document.getElementById("btn-spacing");
+    const rateInput = document.getElementById("speech-rate");
+    const rateValue = document.getElementById("speech-rate-value");
+    const auditBtn = document.getElementById("btn-audit");
+    const toolbar = document.querySelector(".a11y-toolbar");
+
+    let prefs = loadPrefs();
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function announce(message) {
+      statusEl.textContent = "";
+      requestAnimationFrame(() => {
+        statusEl.textContent = message;
+      });
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_PREFS };
+
+        const p = JSON.parse(raw);
+        return {
+          fontScale: clamp(Number(p.fontScale ?? DEFAULT_PREFS.fontScale), 0.8, 1.8),
+          highContrast: Boolean(p.highContrast),
+          largeSpacing: Boolean(p.largeSpacing),
+          speechRate: clamp(Number(p.speechRate ?? DEFAULT_PREFS.speechRate), 0.7, 1.3)
+        };
+      } catch {
+        return { ...DEFAULT_PREFS };
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--font-scale", prefs.fontScale.toFixed(2));
+      document.body.classList.toggle("high-contrast", prefs.highContrast);
+      document.body.classList.toggle("large-spacing", prefs.largeSpacing);
+
+      contrastBtn.setAttribute("aria-pressed", String(prefs.highContrast));
+      spacingBtn.setAttribute("aria-pressed", String(prefs.largeSpacing));
+
+      rateInput.value = prefs.speechRate.toFixed(1);
+      rateValue.textContent = prefs.speechRate.toFixed(1) + "x";
+
+      syncToolbarOffset();
+    }
+
+    function syncToolbarOffset() {
+      const h = toolbar ? toolbar.offsetHeight : 0;
+      document.documentElement.style.setProperty("--toolbar-height", h + "px");
+    }
+
+    function toggleContrast() {
+      prefs.highContrast = !prefs.highContrast;
+      applyPrefs();
+      savePrefs();
+      announce(prefs.highContrast ? "Contraste élevé activé" : "Contraste élevé désactivé");
+    }
+
+    function changeFont(step) {
+      prefs.fontScale = clamp(prefs.fontScale + step, 0.8, 1.8);
+      applyPrefs();
+      savePrefs();
+      announce("Taille du texte modifiée");
+    }
+
+    function toggleSpacing() {
+      prefs.largeSpacing = !prefs.largeSpacing;
+      applyPrefs();
+      savePrefs();
+      announce(prefs.largeSpacing ? "Espacement augmenté" : "Espacement normal");
+    }
+
+    function setSpeechRate(value) {
+      const next = clamp(Number(value), 0.7, 1.3);
+      if (Number.isNaN(next)) return;
+      prefs.speechRate = next;
+      applyPrefs();
+      savePrefs();
+      announce("Vitesse de lecture " + prefs.speechRate.toFixed(1) + "x");
+    }
+
+    function resetPreferences() {
+      prefs = { ...DEFAULT_PREFS };
+      applyPrefs();
+      savePrefs();
+      announce("Préférences réinitialisées");
+    }
+
+    function lireTexte(idElement, vitesse = null) {
+      if (!("speechSynthesis" in window)) {
+        alert("La synthèse vocale n'est pas supportée sur ce navigateur.");
+        return;
+      }
+
+      const element = document.getElementById(idElement);
+      if (!element) return;
+
+      const texte = element.innerText.trim();
+      if (!texte) return;
+
+      const rate = typeof vitesse === "number" ? vitesse : prefs.speechRate;
+
+      speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance(texte);
+      speech.lang = "fr-FR";
+      speech.rate = rate;
+      speech.onstart = () => announce("Lecture démarrée");
+      speech.onend = () => announce("Lecture terminée");
+      speechSynthesis.speak(speech);
+    }
+
+    function arreterLecture() {
+      if (!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      announce("Lecture stoppée");
+    }
+
+    function pauseLecture() {
+      if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        speechSynthesis.pause();
+        announce("Lecture en pause");
+      }
+    }
+
+    function reprendreLecture() {
+      if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+        announce("Lecture reprise");
+      }
+    }
+
+    function focusSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      el.focus();
+    }
+
+    function openHelp() {
+      if (!helpDialog) return;
+      if (helpDialog.open) return;
+      if (typeof helpDialog.showModal === "function") helpDialog.showModal();
+      else helpDialog.setAttribute("open", "");
+    }
+
+    function closeHelp() {
+      if (!helpDialog) return;
+      if (typeof helpDialog.close === "function" && helpDialog.open) helpDialog.close();
+      else helpDialog.removeAttribute("open");
+    }
+
+    function toggleHelp() {
+      if (!helpDialog) return;
+      if (helpDialog.open) closeHelp();
+      else openHelp();
+    }
+
+
+    // ==========================================
+    // LOGIQUE CLAVIER (ROVING TABINDEX)
+    // ==========================================
+
+    const controls = Array.from(
+      toolbar.querySelectorAll("button:not([hidden]):not([disabled]), input[type='range']:not([disabled])")
+    );
+
+    // Initialisation : seul le 1er élément est atteignable avec Tab
+    controls.forEach((ctrl, i) => ctrl.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+
+    // Mise à jour du point d'entrée quand on clique ou on navigue
+    toolbar.addEventListener("focusin", (e) => {
+      if (controls.includes(e.target)) {
+        controls.forEach(c => c.setAttribute("tabindex", "-1"));
+        e.target.setAttribute("tabindex", "0");
+      }
+    });
+
+    toolbar.addEventListener("keydown", (e) => {
+      const active = document.activeElement;
+      const isRange = active.matches("input[type='range']");
+
+      // Gestion spécifique du slider avec Haut/Bas
+      if (isRange && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        e.preventDefault();
+        let currentVal = parseFloat(rateInput.value);
+        let newVal = currentVal + (e.key === "ArrowUp" ? 0.1 : -0.1);
+        newVal = clamp(newVal, 0.7, 1.3);
+        rateInput.value = newVal.toFixed(1);
+        setSpeechRate(newVal);
+        return;
+      }
+
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+
+      const currentIndex = controls.indexOf(active);
+      if (currentIndex === -1) return;
+
+      e.preventDefault(); // Bloque le scroll
+
+      let nextIndex = currentIndex;
+      if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % controls.length;
+      if (e.key === "ArrowLeft") nextIndex = (currentIndex - 1 + controls.length) % controls.length;
+      if (e.key === "Home") nextIndex = 0;
+      if (e.key === "End") nextIndex = controls.length - 1;
+
+      controls[currentIndex].setAttribute("tabindex", "-1");
+      controls[nextIndex].setAttribute("tabindex", "0");
+      controls[nextIndex].focus();
+    });
+
+    // ==========================================
+    // RACCOURCIS GLOBAUX DU SITE
+    // ==========================================
+
+    document.addEventListener("keydown", (e) => {
+      const active = document.activeElement;
+      const isTyping =
+        active &&
+        (active.tagName === "INPUT" ||
+          active.tagName === "TEXTAREA" ||
+          active.tagName === "SELECT" ||
+          active.isContentEditable);
+
+      // Fermeture de l'aide ou arrêt de lecture
+      if (e.key === "Escape") {
+        if (helpDialog.open) {
+          closeHelp();
+          announce("Aide clavier fermée");
+          return;
+        }
+        arreterLecture();
+        return;
+      }
+
+      if (isTyping) return;
+
+      // Afficher l'aide
+      if (e.key === "?" || (e.shiftKey && e.code === "Slash")) {
+        e.preventDefault();
+        toggleHelp();
+        return;
+      }
+
+      // Lire la section ciblée (Entrée ou Alt + L)
+      if (active && active.tagName === "SECTION" && (e.key === "Enter" || (e.altKey && e.code === "KeyL"))) {
+        e.preventDefault();
+        lireTexte(active.id);
+        return;
+      }
+
+      // Stopper la lecture depuis n'importe où (Alt + S)
+      if (e.altKey && e.code === "KeyS") {
+        e.preventDefault();
+        arreterLecture();
+        return;
+      }
+
+      // Sauter dans la toolbar (Alt + T)
+      if (e.altKey && e.code === "KeyT") {
+        e.preventDefault();
+        // Trouve le bouton actif actuel de la toolbar, ou le premier par défaut
+        const activeBtn = controls.find(c => c.getAttribute("tabindex") === "0") || controls[0];
+        activeBtn.focus();
+        announce("Navigation dans la barre d'outils");
+        return;
+      }
+
+      // Cibler les sections (Alt + 1, 2, 3 )
+      if (e.altKey && (e.code === "Digit1" || e.code === "Numpad1")) {
+        e.preventDefault();
+        focusSection("texte1");
+      }
+      if (e.altKey && (e.code === "Digit2" || e.code === "Numpad2")) {
+        e.preventDefault();
+        focusSection("texte2");
+      }
+      if (e.altKey && (e.code === "Digit3" || e.code === "Numpad3")) {
+        e.preventDefault();
+        focusSection("texte3");
+      }
+      
+    });
+
+    // ==========================================
+    // UTILITAIRES
+    // ==========================================
+
+    document.querySelector(".skip-link[href='#contenu-principal']")?.addEventListener("click", () => {
+      setTimeout(() => {
+        document.getElementById("contenu-principal")?.focus();
+      }, 0);
+    });
+
+    document.querySelectorAll("nav a[href^='#']").forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        setTimeout(() => {
+          document.getElementById(id)?.focus();
+        }, 0);
+      });
+    });
+
+    rateInput.addEventListener("input", (e) => setSpeechRate(e.target.value));
+
+    function setupDevAudit() {
+      const isLocal = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+      if (!isLocal) return;
+
+      auditBtn.hidden = false;
+
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.9.1/axe.min.js";
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    async function runA11yAudit() {
+      if (!window.axe) {
+        announce("Axe n'est pas encore chargé.");
+        return;
+      }
+
+      const result = await window.axe.run();
+      const count = result.violations.length;
+
+      console.table(
+        result.violations.map((v) => ({
+          id: v.id,
+          impact: v.impact,
+          nodes: v.nodes.length
+        }))
+      );
+
+      announce(
+        count === 0
+          ? "Audit terminé: aucune violation détectée."
+          : `Audit terminé: ${count} violation(s), voir la console.`
+      );
+    }
+
+    window.addEventListener("resize", syncToolbarOffset);
+    window.addEventListener("load", syncToolbarOffset);
+    window.addEventListener("beforeunload", () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    });
+
+    applyPrefs();
+    setupDevAudit();
+    syncToolbarOffset();
+  </script>
+</body>
+</html>
